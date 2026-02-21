@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeCode Music — Inspiré de Spotify</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ========== BARRE LATÉRALE ========== -->
+  <aside class="sidebar">
+    <div class="sidebar__logo">
+      <span class="logo-icon">♪</span>
+      <span class="logo-text">VibeCode</span>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="#" class="nav-link active" data-page="accueil">
+        <span class="nav-icon">🏠</span>
+        <span>Accueil</span>
+      </a>
+      <a href="#" class="nav-link" data-page="rechercher">
+        <span class="nav-icon">🔍</span>
+        <span>Rechercher</span>
+      </a>
+      <a href="#" class="nav-link" data-page="bibliotheque">
+        <span class="nav-icon">📚</span>
+        <span>Bibliothèque</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ========== CONTENU PRINCIPAL ========== -->
+  <main class="main">
+    <header class="main__header">
+      <h1 class="main__title">Bienvenue sur VibeCode</h1>
+    </header>
+
+    <!-- Section Playlists -->
+    <section class="section">
+      <h2 class="section__title">Playlists</h2>
+      <div class="playlists-grid" id="playlistsGrid">
+        <!-- Rempli dynamiquement par JS si besoin -->
+        <div class="playlist-card">
+          <div class="playlist-card__cover">Mix du jour</div>
+          <span class="playlist-card__name">Mix du jour</span>
+        </div>
+        <div class="playlist-card">
+          <div class="playlist-card__cover">Chill</div>
+          <span class="playlist-card__name">Chill</span>
+        </div>
+        <div class="playlist-card">
+          <div class="playlist-card__cover">Focus</div>
+          <span class="playlist-card__name">Focus</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Albums / Pistes -->
+    <section class="section">
+      <h2 class="section__title">À écouter</h2>
+      <div class="albums-grid" id="albumsGrid">
+        <!-- Les cartes sont injectées par script.js depuis la playlist -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== LECTEUR AUDIO FIXE ========== -->
+  <footer class="player">
+    <div class="player__track-info">
+      <img class="player__cover" id="playerCover" src="" alt="Pochette">
+      <div class="player__meta">
+        <span class="player__title" id="playerTitle">—</span>
+        <span class="player__artist" id="playerArtist">—</span>
+      </div>
+    </div>
+
+    <div class="player__controls">
+      <div class="controls-buttons">
+        <button type="button" class="btn-icon" id="btnPrev" title="Précédent" aria-label="Piste précédente">⏮</button>
+        <button type="button" class="btn-icon btn-play" id="btnPlay" title="Lecture / Pause" aria-label="Lecture Pause">▶</button>
+        <button type="button" class="btn-icon" id="btnNext" title="Suivant" aria-label="Piste suivante">⏭</button>
+      </div>
+      <div class="progress-container">
+        <span class="time time-current" id="timeCurrent">0:00</span>
+        <div class="progress-bar" id="progressBar" role="slider" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+          <div class="progress-bar__filled" id="progressFilled"></div>
+        </div>
+        <span class="time time-total" id="timeTotal">0:00</span>
+      </div>
+    </div>
+
+    <div class="player__extra">
+      <!-- Volume ou options futures -->
+    </div>
+  </footer>
+
+  <!-- Élément audio caché -->
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
